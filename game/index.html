@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORE STORM — blast the belt, grab the ore</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #05060f; height: 100%; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center;
+         font-family: system-ui, sans-serif; color: #9fb2dd; }
+  canvas { width: min(1280px, 100vw); height: auto; display: block; background: #05060f; }
+  p { margin: 10px 0 0; font-size: 13px; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<p>ORE STORM — WASD / arrows to fly, SPACE to fire, SHIFT to dash. An original arcade game.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
