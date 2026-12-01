@@ -14,6 +14,13 @@ import { buildDossier, DossierError } from './vendor/makefun-game.ts';
 const repoRoot = fileURLToPath(new URL('.', import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// The page the browser opens must be there, or nothing downstream makes sense.
+if (!existsSync(join(repoRoot, 'game', 'index.html'))) {
+  console.error('ORE STORM: game/index.html is missing — nothing to hand in');
+  process.exitCode = 1;
+  process.exit(1);
+}
+
 // Fresh output directory, then the two trees the dossier is built from.
 mkdirSync(outDir, { recursive: true });
 cpSync(join(repoRoot, 'game'), join(outDir, 'game'), { recursive: true });
